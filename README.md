@@ -6,5 +6,6 @@ Attemps to look for missing translations in .po files that were referenced in fr
 
 ```
 npm install
-node index /your-metabase-repo-dir
+# Usage: node index ${your-metabase-repo-dir} ${locale-to-check}
+node index /Users/ghostframe/metabase es
 ```

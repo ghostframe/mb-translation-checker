@@ -4,13 +4,14 @@ const fs = require("fs");
 const { getTranslationDetailsFromFile } = require("./ts");
 
 const mbDir = process.argv[2];
+const locale = process.argv[3];
 
-if (!mbDir) {
-  console.error("usage: node index.js <metabase-dir>");
+if (!mbDir || !locale) {
+  console.error("usage: node index.js <metabase-dir> <locale>");
   process.exit(1);
 }
 
-const msgIds = getMsgIdsFromPoFile(`${mbDir}/locales/es.po`);
+const msgIds = getMsgIdsFromPoFile(`${mbDir}/locales/${locale}.po`);
 
 const tsFiles = glob.sync(`${mbDir}/frontend/src/**/*.{ts,tsx}`, {
   ignore: ["**/*.spec.ts", "**/test/**"],
